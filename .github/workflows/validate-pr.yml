@@ -27,7 +27,7 @@ jobs:
 
       - name: Verify key fingerprint
         run: |
-          EXPECTED="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+          EXPECTED="FD66DF4DC4065B881B80C167585BA77CEB1E56BE"
           gpg --import pubkey.asc
           ACTUAL=$(gpg --with-colons --fingerprint "$EXPECTED" 2>/dev/null | awk -F: '/^fpr/{print $10; exit}')
           if [ "$ACTUAL" != "$EXPECTED" ]; then

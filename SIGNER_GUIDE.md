@@ -43,13 +43,13 @@ Valid forms of out-of-band verification include:
 gpg --import pubkey.asc
 
 # 2. Verify the fingerprint matches what is published in the README (critical)
-gpg --fingerprint your.email@example.com
+gpg --fingerprint ben@wiebe.email
 
 # 3. Sign the key
-gpg --sign-key XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+gpg --sign-key FD66DF4DC4065B881B80C167585BA77CEB1E56BE
 
 # 4. Export the updated key (your signature is now embedded)
-gpg --armor --export XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX > pubkey.asc
+gpg --armor --export FD66DF4DC4065B881B80C167585BA77CEB1E56BE > pubkey.asc
 ```
 
 ## Submitting Your Signature

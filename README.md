@@ -1,9 +1,4 @@
-> [!WARNING]
-> **This repository has not been configured yet.** Follow [SETUP.md](SETUP.md)
-> to replace all placeholder values with your own key details before making
-> this repository public.
-
-# GPG Identity — YOUR NAME
+# GPG Identity — Benjamin Wiebe
 
 This repository is the canonical source for my GPG public key. It serves as a
 distribution point and a place for others to contribute signatures, building a
@@ -20,17 +15,17 @@ verifiable web of trust without relying on keyserver infrastructure.
 
 | Field       | Value                                                       |
 |-------------|-------------------------------------------------------------|
-| Name        | YOUR NAME                                                   |
-| Email       | your.email@example.com                                      |
-| Key type    | YOUR KEY TYPE (e.g. Ed25519 / Curve25519)                   |
-| Fingerprint | `XXXX XXXX XXXX XXXX XXXX  XXXX XXXX XXXX XXXX XXXX`       |
+| Name        | Benjamin Wiebe                                                   |
+| Email       | ben@wiebe.email                                      |
+| Key type    | Ed25519 / Curve25519                   |
+| Fingerprint | `FD66 DF4D C406 5B88 1B80  C167 585B A77C EB1E 56BE`       |
 
 ## Retrieving the Key
 
 Import directly from this repository:
 
 ```bash
-curl -sL https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME/main/pubkey.asc | gpg --import
+curl -sL https://raw.githubusercontent.com/benwiebe/gpg-identity/main/pubkey.asc | gpg --import
 ```
 
 Or clone the repo and import locally:
@@ -44,7 +39,7 @@ gpg --import pubkey.asc
 After importing, verify the fingerprint matches exactly what is shown above:
 
 ```bash
-gpg --fingerprint your.email@example.com
+gpg --fingerprint ben@wiebe.email
 ```
 
 Do not trust a key that does not produce this exact fingerprint. If in doubt,
@@ -61,13 +56,13 @@ key, start by signing and exporting the updated key locally:
 gpg --import pubkey.asc
 
 # 2. Verify the fingerprint matches before signing (critical)
-gpg --fingerprint your.email@example.com
+gpg --fingerprint ben@wiebe.email
 
 # 3. Sign the key with your own key
-gpg --sign-key XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+gpg --sign-key FD66DF4DC4065B881B80C167585BA77CEB1E56BE
 
 # 4. Export the updated key (now includes your signature)
-gpg --armor --export XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX > pubkey.asc
+gpg --armor --export FD66DF4DC4065B881B80C167585BA77CEB1E56BE > pubkey.asc
 ```
 
 Then submit the updated `pubkey.asc` using one of the two methods below.
@@ -121,7 +116,7 @@ gpg --import <signer-key.asc>
 
 # Import the updated key and review signatures
 git show pr-<PR_NUMBER>:pubkey.asc | gpg --import
-gpg --list-sigs XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+gpg --list-sigs FD66DF4DC4065B881B80C167585BA77CEB1E56BE
 
 # Accept: merge, push, and clean up
 git merge --no-ff pr-<PR_NUMBER> -m "merge: Accept signature from <SIGNER>"
@@ -136,6 +131,6 @@ git branch -d pr-<PR_NUMBER>
 To remove a signature from your local keyring after a rejection:
 
 ```bash
-gpg --edit-key XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+gpg --edit-key FD66DF4DC4065B881B80C167585BA77CEB1E56BE
 # At the gpg> prompt: uid 1 (select the uid), then: delsig
 ```

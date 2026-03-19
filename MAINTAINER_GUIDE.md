@@ -44,7 +44,7 @@ imported the signer's key during review, the signature was also added to your
 local keyring. Remove it if you do not want to keep it:
 
 ```bash
-gpg --edit-key XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+gpg --edit-key FD66DF4DC4065B881B80C167585BA77CEB1E56BE
 # At the gpg> prompt: uid 1 (select the uid), then: delsig
 # Select the unwanted signature and confirm deletion, then: save
 ```

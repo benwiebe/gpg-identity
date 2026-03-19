@@ -11,7 +11,7 @@ body:
     id: signed-key
     attributes:
       label: Signed key (ASCII armored)
-      description: Paste the full output of `gpg --armor --export XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`
+      description: Paste the full output of `gpg --armor --export FD66DF4DC4065B881B80C167585BA77CEB1E56BE`
       placeholder: |
         -----BEGIN PGP PUBLIC KEY BLOCK-----
 
@@ -55,7 +55,7 @@ body:
     attributes:
       label: Checklist
       options:
-        - label: "I verified the key fingerprint is `XXXX XXXX XXXX XXXX XXXX  XXXX XXXX XXXX XXXX XXXX` before signing"
+        - label: "I verified the key fingerprint is `FD66 DF4D C406 5B88 1B80  C167 585B A77C EB1E 56BE` before signing"
           required: true
         - label: "The submitted key was produced by signing with my own key and re-exporting (`gpg --armor --export`)"
           required: true

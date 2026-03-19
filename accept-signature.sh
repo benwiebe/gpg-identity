@@ -6,7 +6,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-FINGERPRINT="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+FINGERPRINT="FD66DF4DC4065B881B80C167585BA77CEB1E56BE"
 
 # --- Helpers -----------------------------------------------------------------
 
